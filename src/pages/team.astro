@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { link } from "../data/site.js";
+
+// Each group is a heading with a list of people under it.
+// To add a photo later: put the image in the "public/team" folder and set
+// photo: "/team/filename.jpg"
+const groups = [
+  {
+    heading: "Principal Investigator",
+    people: [
+      { name: "Dr. Krishnakanth Sada", role: "Assistant Professor", interests: "Electrochemical Energy Storage Systems and Electrosynthesis", email: "krish@matsc.iitkgp.ac.in", photo: "Dr. Krishnakanth Sada.jpeg" },
+    ],
+  },
+  {
+    heading: "PhD Students",
+    people: [
+      { name: "Student Name", role: "PhD Scholar (2027 – )", interests: "Research topic", email: "", photo: "" },
+      { name: "Student Name", role: "PhD Scholar (2027 – )", interests: "Research topic", email: "", photo: "" },
+      { name: "Student Name", role: "PhD Scholar (2027 – )", interests: "Research topic", email: "", photo: "" },
+    ],
+  },
+  {
+    heading: "Masters & B.Tech Students",
+    people: [
+      { name: "Student Name", role: "M.Tech", interests: "Project topic", email: "", photo: "" },
+      { name: "Student Name", role: "B.Tech", interests: "Project topic", email: "", photo: "" },
+    ],
+  },
+];
+
+// Former members
+const alumni = [
+  { name: "Alumni Name", detail: "PhD 2024, now at Company / University" },
+  { name: "Alumni Name", detail: "M.Tech 2023, now at Company / University" },
+];
+---
+
+<BaseLayout title="Team" intro="The people behind our research.">
+  {groups.map((g) => (
+    <section>
+      <h2>{g.heading}</h2>
+      <div class="people">
+        {g.people.map((p) => (
+          <div class="person card">
+            {p.photo
+              ? <img src={link(p.photo)} alt={p.name} class="photo" />
+              : <div class="placeholder-img photo">Photo</div>}
+            <h3>{p.name}</h3>
+            <p class="role">{p.role}</p>
+            <p>{p.interests}</p>
+            {p.email && <p><a href={`mailto:${p.email}`}>{p.email}</a></p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <h2>Alumni</h2>
+  <ul class="alumni">
+    {alumni.map((a) => <li><strong>{a.name}</strong> · <span class="muted">{a.detail}</span></li>)}
+  </ul>
+</BaseLayout>
+
+<style>
+  .people { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .person { text-align: center; }
+  .photo { width: 120px; height: 120px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin: 0 auto 0.9rem; }
+  .role { color: var(--primary) !important; font-weight: 500; }
+  .alumni { padding-left: 1.2rem; }
+  .alumni li { margin-bottom: 0.4rem; }
+</style>

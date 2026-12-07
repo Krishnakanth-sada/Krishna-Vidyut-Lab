@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { link } from "../data/site.js";
+
+// To add photos: put image files in the "public/gallery" folder, then set
+// src: "/gallery/filename.jpg"   (leave src: "" to show a placeholder box)
+const photos = [
+  { src: "", caption: "Lab group photo, 2026" },
+  { src: "", caption: "Conference visit" },
+  { src: "", caption: "Lab equipment / setup" },
+  { src: "", caption: "Team outing" },
+  { src: "", caption: "Award ceremony" },
+  { src: "", caption: "Workshop we organised" },
+];
+---
+
+<BaseLayout title="Gallery" intro="Moments from the lab: events, trips and everyday research life.">
+  <div class="gallery">
+    {photos.map((p) => (
+      <figure>
+        {p.src
+          ? <a href={link(p.src)} target="_blank"><img src={link(p.src)} alt={p.caption} loading="lazy" /></a>
+          : <div class="placeholder-img">Photo goes here</div>}
+        <figcaption>{p.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .gallery { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  figure { margin: 0; }
+  figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.5rem; }
+</style>

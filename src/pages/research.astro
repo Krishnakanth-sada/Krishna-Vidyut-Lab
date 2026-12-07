@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { link } from "../data/site.js";
+
+// Add, remove or edit research areas here.
+const areas = [
+  {
+    title: "Solid-State Batteries",
+    summary: "Solid-state batteries are widely regarded as the promising future for achieving safer electrification of transportation. They aim to replace the flammable organic liquid electrolytes with solid ionic conductors. Additionally, these batteries offer the potential to utilize Li/Na-metal anode, thereby enhancing energy densities to possible maxima. ​Currently, we have solid ionic conductors that exhibit conductivities comparable to that of liquids. However, a significant challenge remained unsolved-the issue of Li/Na-dendrite growth and the concomitant cracking of solid-electrolyte (SE). This predicament is akin to a “chicken and egg” dilemma in the development of solid-state batteries.",
+    keywords: ["Interface", "Degradation mechanism", "Electrochemical performance", "Solid-state batteries"],
+  },
+  {
+    title: "Cathode Chemistry and Exploring Next-Generation battery chemistries",
+    summary: "In the quest to develop efficient battery technologies, cathode (positive electrode) forms the central component accounting for over 40% of the net cost. Hence, it is considered as the cornerstone in achieving high energy density batteries for sustainable society.",
+    keywords: ["Keyword", "Keyword"],
+  },
+  {
+    title: "Anode-free Batteries",
+    summary: "A short paragraph explaining this research direction: the problem, your approach, and why it matters.",
+    keywords: ["Keyword", "Keyword", "Keyword"],
+  },
+];
+
+// Funded projects and grants.
+const projects = [
+  { name: "Project title", funder: "Funding agency", years: "2025 – 2028" },
+  { name: "Project title", funder: "Funding agency", years: "2024 – 2027" },
+];
+---
+
+<BaseLayout title="Research" intro="Paving the way for sustainable energy storage and conversion.">
+  <div class="areas">
+    {areas.map((a) => (
+      <article class="area">
+        <div class="placeholder-img">Figure or image</div>
+        <div>
+          <h2>{a.title}</h2>
+          <p>{a.summary}</p>
+          <div class="keywords">{a.keywords.map((k) => <span class="tag">{k}</span>)}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2>Funded projects</h2>
+  <div class="grid">
+    {projects.map((p) => (
+      <div class="card">
+        <h3>{p.name}</h3>
+        <p>{p.funder} · {p.years}</p>
+      </div>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .areas { display: flex; flex-direction: column; gap: 2.5rem; }
+  .area { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; align-items: start; }
+  .area h2 { margin-top: 0; }
+  .keywords { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  @media (max-width: 760px) { .area { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

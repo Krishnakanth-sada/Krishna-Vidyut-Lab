@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { link } from "../data/site.js";
+
+// Courses taught by the lab. Set link to "" if there is no course page.
+const courses = [
+  { code: "XX00000", name: "Course Name", level: "Undergraduate", semester: "Autumn 2026", text: "One or two lines describing what the course covers.", link: "" },
+  { code: "XX00000", name: "Course Name", level: "Postgraduate", semester: "Spring 2026", text: "One or two lines describing what the course covers.", link: "" },
+  { code: "XX00000", name: "Course Name", level: "Postgraduate", semester: "Autumn 2025", text: "One or two lines describing what the course covers.", link: "" },
+];
+
+// Workshops, short courses, tutorials, online lectures, etc.
+const other = [
+  { title: "Workshop or short course title", detail: "Place / organiser, Month Year" },
+  { title: "Online lecture series title", detail: "Platform, Year" },
+];
+---
+
+<BaseLayout title="Teaching" intro="Courses and teaching activities by members of the lab.">
+  <h2>Courses</h2>
+  <div class="grid">
+    {courses.map((c) => (
+      <div class="card">
+        <span class="tag">{c.level}</span>
+        <h3>{c.code}: {c.name}</h3>
+        <p class="sem">{c.semester}</p>
+        <p>{c.text}</p>
+        {c.link && <p><a href={link(c.link)}>Course page →</a></p>}
+      </div>
+    ))}
+  </div>
+
+  <h2>Workshops & other teaching</h2>
+  <ul class="other">
+    {other.map((o) => <li><strong>{o.title}</strong><br /><span class="muted">{o.detail}</span></li>)}
+  </ul>
+</BaseLayout>
+
+<style>
+  .sem { color: var(--primary) !important; font-weight: 500; font-size: 0.9rem; }
+  .other { padding-left: 1.2rem; }
+  .other li { margin-bottom: 0.8rem; }
+</style>

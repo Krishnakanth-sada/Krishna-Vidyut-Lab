@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site, link } from "../data/site.js";
+---
+
+<BaseLayout title="Contact" intro="Get in touch with us, or find out how to join the lab.">
+  <div class="contact-grid">
+    <div class="card">
+      <h3>Email</h3>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h3 class="gap">Phone</h3>
+      <p>{site.phone}</p>
+      <h3 class="gap">Address</h3>
+      <p>{site.labName}<br />{site.department}<br />{site.address}</p>
+    </div>
+
+    <div class="placeholder-img map">Map goes here (Google Maps embed)</div>
+  </div>
+
+  <section class="join">
+    <h2>Join us</h2>
+    <p>
+      We are always looking for motivated students and researchers. Write a few lines here
+      about current openings: PhD positions, project positions, internships and so on.
+    </p>
+    <ul>
+      <li><strong>PhD:</strong> how to apply and what you look for.</li>
+      <li><strong>Masters / B.Tech projects:</strong> who can contact you and when.</li>
+      <li><strong>Internships:</strong> details, or "no openings at the moment".</li>
+    </ul>
+    <p>
+      To apply, email your CV and a short note about your interests to
+      <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
+  .gap { margin-top: 1.2rem; }
+  .map { aspect-ratio: auto; min-height: 280px; }
+  .join { background: var(--soft); border-radius: var(--radius); padding: 0.5rem 1.5rem 1.2rem; margin-top: 2.5rem; }
+  .join h2 { margin-top: 1rem; }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>
