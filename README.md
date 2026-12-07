@@ -1,46 +1,18 @@
-# Astro Starter Kit: Basics
+# Lab Website
 
-```sh
-npm create astro@latest -- --template basics
-```
+Built with Astro. Published free on GitHub Pages at:
+https://YOUR-GITHUB-USERNAME.github.io/Lab-website/
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Where to edit
+- src/data/site.js      -> lab name, professor, email, address (used on every page)
+- src/pages/*.astro     -> content of each page (lists at the top of each file)
+- public/team/          -> team photos
+- public/gallery/       -> gallery photos
+- src/layouts/BaseLayout.astro -> colors (top of the <style> section), header, footer
 
-## 🚀 Project Structure
+## Preview on your computer
+npm install      (only the first time)
+npm run dev      then open http://localhost:4321/Lab-website/
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Publish
+Commit + Sync Changes in VS Code. GitHub rebuilds the site in 1-2 minutes.

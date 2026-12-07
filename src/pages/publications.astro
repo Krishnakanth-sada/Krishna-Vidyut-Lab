@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { link } from "../data/site.js";
+
+// Add each paper here. They are grouped by year automatically (newest first).
+// type can be "Journal", "Conference", "Book chapter", "Preprint" or "Patent".
+// link: the DOI or paper URL (leave "" if none).
+const publications = [
+  { year: 2026, type: "Journal", authors: "A. Author, B. Author, C. Author", title: "Title of the paper goes here", venue: "Journal Name, Vol. 00, pp. 00–00", link: "" },
+  { year: 2026, type: "Conference", authors: "A. Author, B. Author", title: "Title of the paper goes here", venue: "Conference Name (ABBR 2026)", link: "" },
+  { year: 2025, type: "Journal", authors: "A. Author, C. Author", title: "Title of the paper goes here", venue: "Journal Name, Vol. 00", link: "" },
+  { year: 2025, type: "Conference", authors: "B. Author, A. Author", title: "Title of the paper goes here", venue: "Conference Name (ABBR 2025)", link: "" },
+  { year: 2024, type: "Book chapter", authors: "A. Author", title: "Title of the chapter goes here", venue: "Book Title, Publisher", link: "" },
+];
+
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+---
+
+<BaseLayout title="Publications" intro="Selected papers from our lab. For a complete list, see our Google Scholar profile.">
+  <p><a class="button outline" href="#" target="_blank" rel="noopener">Google Scholar profile</a></p>
+
+  {years.map((y) => (
+    <section>
+      <h2>{y}</h2>
+      <ol class="pubs">
+        {publications.filter((p) => p.year === y).map((p) => (
+          <li>
+            <span class="tag">{p.type}</span>
+            <div class="pub-title">
+              {p.link ? <a href={p.link} target="_blank" rel="noopener">{p.title}</a> : p.title}
+            </div>
+            <div class="muted">{p.authors}</div>
+            <div class="venue">{p.venue}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .pubs { list-style: none; padding: 0; margin: 0; }
+  .pubs li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .pub-title { font-weight: 600; font-size: 1.05rem; }
+  .venue { font-style: italic; font-size: 0.93rem; }
+</style>

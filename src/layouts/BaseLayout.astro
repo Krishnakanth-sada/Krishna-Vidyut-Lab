@@ -1,0 +1,225 @@
+---
+// Shared layout: header, menu and footer used by every page.
+import { site, navLinks, link } from "../data/site.js";
+
+const { title, intro } = Astro.props;
+const home = link("/").replace(/\/$/, "");
+const current = Astro.url.pathname.replace(/\/$/, "");
+const pageTitle = title ? `${title} | ${site.labName}` : site.labName;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href={link("/favicon.svg")} />
+    <meta name="description" content={site.tagline} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={link("/")} class="brand">
+          <span class="brand-badge">{site.shortName}</span>
+          <span class="brand-text">
+            <span class="brand-name">{site.labName}</span>
+            <span class="brand-sub">{site.institute}</span>
+          </span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" aria-label="Main menu">
+          <ul>
+            {
+              navLinks.map((item) => {
+                const target = link(item.href).replace(/\/$/, "");
+                const active =
+                  item.href === "/" ? current === home : current.startsWith(target);
+                return (
+                  <li>
+                    <a href={link(item.href)} class={active ? "active" : ""}>
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+        <slot name="banner" />
+
+    {
+      title && (
+        <section class="page-hero">
+          <div class="container">
+            <h1>{title}</h1>
+            {intro && <p>{intro}</p>}
+          </div>
+        </section>
+      )
+    }
+
+    <main class="container main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>{site.labName}</strong>
+          <p>{site.department}<br />{site.institute}</p>
+        </div>
+        <div>
+          <strong>Contact</strong>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.address}</p>
+        </div>
+        <div>
+          <strong>Pages</strong>
+          <p class="footer-links">
+            {navLinks.map((l) => <a href={link(l.href)}>{l.label}</a>)}
+          </p>
+        </div>
+      </div>
+      <div class="container copyright">© {year} {site.labName}</div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".site-nav");
+      btn?.addEventListener("click", () => {
+        const open = nav?.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* ===== Colors: change these to restyle the whole site ===== */
+  :root {
+    --primary: #1d4e6f;       /* main color: header badge, links, buttons */
+    --primary-dark: #143a53;
+    --accent: #c8792b;        /* small highlights */
+    --text: #1f2933;
+    --muted: #5b6672;
+    --bg: #ffffff;
+    --soft: #f4f6f8;          /* light grey boxes */
+    --line: #e2e6ea;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  h1, h2, h3 {
+    font-family: "Source Serif 4", Georgia, serif;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  h2 { font-size: 1.6rem; margin: 2.5rem 0 1rem; }
+  h3 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+  a { color: var(--primary); }
+  a:hover { color: var(--primary-dark); }
+  img { max-width: 100%; display: block; }
+
+  .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+  .main { padding-top: 2rem; padding-bottom: 4rem; min-height: 50vh; }
+
+  /* Header */
+  .site-header .container { max-width: none; padding: 0 24px; }
+  .site-header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--text); }
+  .brand-badge {
+    background: var(--primary); color: #fff; font-weight: 600; font-size: 0.8rem;
+    padding: 0.45rem 0.6rem; border-radius: 8px; letter-spacing: 0.05em;
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .brand-name { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1.1rem; }
+  .brand-sub { font-size: 0.78rem; color: var(--muted); }
+
+  .site-nav ul { list-style: none; display: flex; gap: 0.2rem; margin: 0; padding: 0; }
+  .site-nav a {
+    display: block; padding: 0.45rem 0.65rem; border-radius: 6px;
+    text-decoration: none; color: var(--text); font-size: 0.93rem; font-weight: 500;
+  }
+  .site-nav a:hover { background: var(--soft); }
+  .site-nav a.active { color: var(--primary); background: var(--soft); }
+
+  .menu-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
+  .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--text); margin: 5px 0; }
+
+  @media (max-width: 960px) {
+    .menu-toggle { display: block; }
+    .site-nav {
+      display: none; position: absolute; top: 68px; left: 0; right: 0;
+      background: #fff; border-bottom: 1px solid var(--line); padding: 0.5rem 16px 1rem;
+    }
+    .site-nav.open { display: block; }
+    .site-nav ul { flex-direction: column; }
+    .site-nav a { padding: 0.7rem 0.5rem; }
+  }
+
+  /* Page title band */
+  .page-hero { background: var(--soft); border-bottom: 1px solid var(--line); padding: 2.5rem 0 2rem; }
+  .page-hero h1 { margin: 0 0 0.4rem; font-size: 2.2rem; }
+  .page-hero p { margin: 0; color: var(--muted); max-width: 720px; }
+
+  /* Reusable pieces */
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .card {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem;
+    background: #fff;
+  }
+  .card p { margin: 0.3rem 0 0; color: var(--muted); }
+  .tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 600; color: var(--primary);
+    background: #e8f0f6; padding: 0.15rem 0.55rem; border-radius: 99px; margin-bottom: 0.5rem;
+  }
+  .placeholder-img {
+    background: repeating-linear-gradient(45deg, #eef1f4, #eef1f4 10px, #e5e9ed 10px, #e5e9ed 20px);
+    border-radius: var(--radius); display: grid; place-items: center;
+    color: var(--muted); font-size: 0.85rem; aspect-ratio: 4 / 3;
+  }
+  .button {
+    display: inline-block; background: var(--primary); color: #fff; padding: 0.65rem 1.2rem;
+    border-radius: 8px; text-decoration: none; font-weight: 500;
+  }
+  .button:hover { background: var(--primary-dark); color: #fff; }
+  .button.outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+  .button.outline:hover { background: var(--primary); color: #fff; }
+  .muted { color: var(--muted); }
+
+  /* Footer */
+  .site-footer { background: #10212e; color: #c9d3dc; padding: 2.5rem 0 1rem; font-size: 0.92rem; }
+  .site-footer strong { color: #fff; }
+  .site-footer a { color: #c9d3dc; }
+  .footer-inner { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+  .copyright { border-top: 1px solid #22394a; margin-top: 1.5rem; padding-top: 1rem; font-size: 0.82rem; }
+</style>
