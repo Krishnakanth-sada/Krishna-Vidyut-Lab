@@ -5,28 +5,29 @@ import { link } from "../data/site.js";
 // Add, remove or edit research areas here.
 const areas = [
   {
+    title: "Anode-free Batteries",
+    summary: `Zero-excess metal batteries are known as Anode-free batteries. By eliminating anode component inherantly reduces the overall weight, leading to the higher energy density. However, these systems are suffering from low first-cycle efficiency and non-uniform growth of Alkali Metals on current collectors. We explore the fundamental understanding of nucleation-growth of Alkali Metals on current collectors and design organic reservoirs to improve the first-cycle columbic efficiency and cycle life of Anode-free batteries. Furthermore, we are also exploring application of Anode-free systems by improving cycling stability.`,
+    keywords: ["Nucleation-Growth of Alkali Metals", "Organic Reseviours", "Frist-cycle columbic efficiency", "Anode-free batteries"],
+    image: "/research/Anode-Free.jpg",
+  },
+  {
     title: "Solid-State Batteries",
-    summary: "Solid-state batteries are widely regarded as the promising future for achieving safer electrification of transportation. They aim to replace the flammable organic liquid electrolytes with solid ionic conductors. Additionally, these batteries offer the potential to utilize Li/Na-metal anode, thereby enhancing energy densities to possible maxima. ​Currently, we have solid ionic conductors that exhibit conductivities comparable to that of liquids. However, a significant challenge remained unsolved-the issue of Li/Na-dendrite growth and the concomitant cracking of solid-electrolyte (SE). This predicament is akin to a “chicken and egg” dilemma in the development of solid-state batteries.",
+    summary: `Solid-state batteries are widely regarded as the promising future for achieving safer electrification of transportation. They aim to replace the flammable organic liquid electrolytes with solid ionic conductors. Additionally, these batteries offer the potential to utilize Li/Na-metal anode, thereby enhancing energy densities to possible maxima. ​Currently, we have solid ionic conductors that exhibit conductivities comparable to that of liquids. However, a significant challenge remained unsolved-the issue of Li/Na-dendrite growth and the concomitant cracking of solid-electrolyte (SE). This predicament is akin to a “chicken and egg” dilemma in the development of solid-state batteries. 
+    We also look into the issues associated with the cathode chemistry in the solid-state batteries, which is a major bottleneck in achieving high energy density batteries.`,
     keywords: ["Interface", "Degradation mechanism", "Electrochemical performance", "Solid-state batteries"],
-    image: "",
+    image: "/research/Solidstate.png",
   },
   {
-    title: "Cathode Chemistry and Exploring Next-Generation battery chemistries",
-    summary: "In the quest to develop efficient battery technologies, cathode (positive electrode) forms the central component accounting for over 40% of the net cost. Hence, it is considered as the cornerstone in achieving high energy density batteries for sustainable society.",
+    title: "Cathode Chemistry and Exploration of Next-Generation battery chemistries",
+    summary: `In the quest to develop efficient battery technologies, cathode (positive electrode) forms the central component accounting for over 40% of the net cost. Hence, it is considered as the cornerstone in achieving high energy density batteries for sustainable society. Still, there is a lack of fundamental understanding of the cathode chemistry, which is a major bottleneck in achieving high energy density batteries. We are exploring the fundamental understanding of cathode chemistry and designing next-generation cathode materials for high energy density batteries.`,
     keywords: ["Keyword", "Keyword"],
+    image: "/research/Theme.png",
+  },
+  {
+    title: "Multivalent-ion batteries",
+    summary: `Multivalent-ion batteries are an emerging technology that has the potential to significantly improve the energy density and safety of battery systems. These batteries use ions with multiple charges (e.g., Zn²⁺, Mg²⁺ and Ca²⁺) instead of the conventional Li⁺ ions. This approach can lead to higher energy storage capacities and better performance in various applications.`,
+    keywords: ["Multivalent ions", "High energy density", "Safety", "Battery technology"],
     image: "/research/R-NMF.png",
-  },
-  {
-    title: "Anode-free Batteries",
-    summary: "A short paragraph explaining this research direction: the problem, your approach, and why it matters.",
-    keywords: ["Keyword", "Keyword", "Keyword"],
-    image: "",
-  },
-  {
-    title: "Anode-free Batteries",
-    summary: "A short paragraph explaining this research direction: the problem, your approach, and why it matters.",
-    keywords: ["Keyword", "Keyword", "Keyword"],
-    image: "",
   },
 ];
 
@@ -37,16 +38,18 @@ const projects = [
 ];
 ---
 
-<BaseLayout title="Research" intro="Paving the way for sustainable energy storage and conversion.">
+<BaseLayout title="Research" intro="An overview of the questions our lab works on.">
   <div class="areas">
     {areas.map((a) => (
       <article class="area">
-                {a.image
-          ? <img src={link(a.image)} alt={a.title} class="area-img" loading="lazy" />
-          : <div class="placeholder-img">Figure or image</div>}
-        <div>
+        <div class="area-media">
+          {a.image
+            ? <img src={link(a.image)} alt={a.title} class="area-img" loading="lazy" />
+            : <div class="placeholder-img">Figure or image</div>}
+        </div>
+        <div class="area-text">
           <h2>{a.title}</h2>
-          <p>{a.summary}</p>
+          {a.summary.split(/\n+/).map((para) => para.trim()).filter((para) => para.length > 0).map((para) => <p>{para}</p>)}
           <div class="keywords">{a.keywords.map((k) => <span class="tag">{k}</span>)}</div>
         </div>
       </article>
@@ -65,10 +68,16 @@ const projects = [
 </BaseLayout>
 
 <style>
-  .areas { display: flex; flex-direction: column; gap: 2.5rem; }
+  .areas { display: flex; flex-direction: column; gap: 3rem; }
+  /* Figure on the left, text on the right; the figure stays vertically centred beside the text */
   .area { display: grid; grid-template-columns: 9fr 11fr; gap: 2.5rem; align-items: center; }
-  .area h2 { margin-top: 0; }
-  .area-img { width: 100%; height: auto;border-radius: var(--radius); border: 1px solid var(--line); solid var(--line); background: #fff; }
-  .keywords { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-  @media (max-width: 760px) { .area { grid-template-columns: 1fr; gap: 1rem; } }
+  .area-media { align-self: center; }
+  .area-img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: #fff; }
+  .area h2 { margin-top: 0; margin-bottom: 0.6rem; color: var(--primary); }
+  .area-text p { text-align: justify; margin: 0 0 0.9rem; line-height: 1.7; }
+  .keywords { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.4rem; }
+  @media (max-width: 760px) {
+    .area { grid-template-columns: 1fr; gap: 1rem; }
+    .area-text p { text-align: left; }
+  }
 </style>
