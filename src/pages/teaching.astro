@@ -2,42 +2,115 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { link } from "../data/site.js";
 
-// Courses taught by the lab. Set link to "" if there is no course page.
+// ===== COURSES =====
+// One line per course. Set link to "" if there is no course page.
 const courses = [
   { code: "XX00000", name: "Course Name", level: "Undergraduate", semester: "Autumn 2026", text: "One or two lines describing what the course covers.", link: "" },
   { code: "XX00000", name: "Course Name", level: "Postgraduate", semester: "Spring 2026", text: "One or two lines describing what the course covers.", link: "" },
   { code: "XX00000", name: "Course Name", level: "Postgraduate", semester: "Autumn 2025", text: "One or two lines describing what the course covers.", link: "" },
 ];
 
-// Workshops, short courses, tutorials, online lectures, etc.
+// ===== WORKSHOPS & OTHER TEACHING =====
 const other = [
   { title: "Workshop or short course title", detail: "Place / organiser, Month Year" },
   { title: "Online lecture series title", detail: "Platform, Year" },
 ];
+
+// ===== INVITED TALKS =====
+// Paste between the two ` marks, ONE TALK PER LINE, in your own format.
+// Newest first is best. Leave empty to hide this section.
+const invitedTalks = `
+(07/2025)	K. Sada, Next Generation Cathode Materials: A Voyage from Basic Science to Technology, Organized by 1st International Conference on Materials for Next Generation Technologies 2025, Chandigarh University, Mohali, held virtually on 10-11 July 2025.
+(02/2025)	K. Sada, Designing Electrode and Interface: Merging basic insights with Technology, John B. Goodenough Energy Storage Lecture Series, Department of Mechanical Engineering, University of Texas at Austin, 13th Feb 2025. 
+(01/2025)	K. Sada, Engineering Electrode Materials and Interfaces:  A Journey from Basic Science to Technology, Organised by Okinawa Institute of Science and Technology (OIST), Okinawa, Japan (Host: Prof. Paola Laurino).
+(10/2024)	K. Sada, Li-ion Cathode Materials: Synthesis and Electrochemistry, Organised by Xerion Advance Battery Corporation, Dayton, Ohio (Host: Dr. Heng Yang, Director R&D).
+(04/2023)	K. Sada, Workshop on Li-ion Battery Technology, Organised by MIT-ADT University, Pune, India (Host: Dr. Shashank S. Gawade).
+(01/2023)	K. Sada, Basics of Electrochemistry and Storage Systems, Organized by Telangana Social Welfare Residential Degree College for Women-Sircilla, TS, India.(Host: Mrs. Shailaja Nallabelli)
+`;
+
+// ===== AWARDS & HONOURS =====
+// Paste between the two ` marks, ONE AWARD PER LINE, in your own format.
+// Leave empty to hide this section.
+const awards = `
+2025:		Marie Sklodowska-Curie Actions (MSCA) Fellowship, by European Commission (I have declined it).
+2022:		KPIT Shodh Award for Best Thesis (Energy Storage), by KPIT Inc., in association with IISER Pune, IND.
+2021:		ECS E.G. Weston Summer Fellowship, by The Electrochemical Society, Pennington, NJ, USA.
+2021:		Ludo Frevel Crystallography Scholarship, by International Centre for Diffraction Data (ICDD), USA.
+2020:		KVRSS Research Award (Chemistry Runner Up-1), by Dr. K. V. Rao Scientific Society, Hyderabad, Telangana, IND.
+2020:		ECS Prime 2020 Travel Grant Award, by The Electrochemical Society, Pennington, NJ, USA (Registration for a meeting).
+2020:		Newton-Bhabha Fellowship PhD Placement Programme, by Energy and Industrial strategy and DST, British Council, UK.
+2020:		KPIT-Shodh Best Poster Award, by KPIT Inc., in association with IISER Pune, IND.
+2019:		11th HOPE Meeting with Nobel Laureates, by Japan Society for Promotion of Science (JSPS), Okinawa, JP. (1 among 8 students from India, Won the Unique Team Presentation Award).
+2017:		Best Poster Award; ICONEST-2017, IISc-Electrochemical Society of India (ECSI), IND.
+2015:		Selected for INSPIRE Fellowship (AORC-Programme), by Department of Science & Technology (DST-New Delhi), IND.
+2015:		Qualified for Junior Research Fellowship (JRF), by Council of Scientific & Industrial Research (CSIR), IND.
+2015:		Qualified for GATE (Graduate Aptitude Test in Engineering), by Indian Institute of Technology (IIT, Kanpur), IND.
+2014:		Qualified State Eligibility Test for Assistant Professor/Lectureship (TS&AP), by Osmania University, Hyderabad, IND.
+2012:		Summer Research Fellowship, by Indian Institute of Technology (IIT, Mandi), IND.
+2011:		Summer Research Fellowship Programme (SRFP), by Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR), IND.
+2011:		INSPIRE Scholarship (SHE-Programme), by Department of Science and Technology (DST, New Delhi), IND.
+`;
+
+// ----- Nothing below needs editing -----
+const toLines = (list: string) => list.split("\n").map((l) => l.trim()).filter((l) => l.length > 0);
+const talkList = toLines(invitedTalks);
+const awardList = toLines(awards);
 ---
 
-<BaseLayout title="Teaching" intro="Courses and teaching activities by members of the lab.">
-  <h2>Courses</h2>
-  <div class="grid">
-    {courses.map((c) => (
-      <div class="card">
-        <span class="tag">{c.level}</span>
-        <h3>{c.code}: {c.name}</h3>
-        <p class="sem">{c.semester}</p>
-        <p>{c.text}</p>
-        {c.link && <p><a href={link(c.link)}>Course page →</a></p>}
+<BaseLayout title="Teaching, Talks & Awards" intro="Courses, invited talks and recognitions.">
+  {courses.length > 0 && (
+    <section class="block">
+      <h2>Courses</h2>
+      <div class="grid">
+        {courses.map((c) => (
+          <div class="card">
+            <span class="tag">{c.level}</span>
+            <h3>{c.code}: {c.name}</h3>
+            <p class="sem">{c.semester}</p>
+            <p>{c.text}</p>
+            {c.link && <p><a href={link(c.link)}>Course page →</a></p>}
+          </div>
+        ))}
       </div>
-    ))}
-  </div>
+    </section>
+  )}
 
-  <h2>Workshops & other teaching</h2>
-  <ul class="other">
-    {other.map((o) => <li><strong>{o.title}</strong><br /><span class="muted">{o.detail}</span></li>)}
-  </ul>
+  {other.length > 0 && (
+    <section class="block">
+      <h2>Workshops &amp; Other Teaching</h2>
+      <ul class="other">
+        {other.map((o) => <li><strong>{o.title}</strong><br /><span class="muted">{o.detail}</span></li>)}
+      </ul>
+    </section>
+  )}
+
+  {talkList.length > 0 && (
+    <section class="block">
+      <h2>Invited Talks</h2>
+      <ol class="talks">
+        {talkList.map((t) => <li>{t}</li>)}
+      </ol>
+    </section>
+  )}
+
+  {awardList.length > 0 && (
+    <section class="block">
+      <h2>Awards &amp; Honours</h2>
+      <ul class="awards">
+        {awardList.map((a) => <li>{a}</li>)}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
+  .block h2 { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 0.4rem; }
   .sem { color: var(--primary) !important; font-weight: 500; font-size: 0.9rem; }
   .other { padding-left: 1.2rem; }
   .other li { margin-bottom: 0.8rem; }
+  .talks { padding-left: 1.4rem; }
+  .talks li { padding: 0.6rem 0 0.6rem 0.3rem; border-bottom: 1px solid var(--line); }
+  .talks li::marker { color: var(--primary); font-weight: 600; }
+  .awards { list-style: none; padding: 0; }
+  .awards li { padding: 0.7rem 0 0.7rem 1rem; border-left: 3px solid var(--accent); margin-bottom: 0.6rem; background: var(--soft); border-radius: 0 6px 6px 0; }
 </style>

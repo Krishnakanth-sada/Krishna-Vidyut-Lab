@@ -8,16 +8,25 @@ const areas = [
     title: "Solid-State Batteries",
     summary: "Solid-state batteries are widely regarded as the promising future for achieving safer electrification of transportation. They aim to replace the flammable organic liquid electrolytes with solid ionic conductors. Additionally, these batteries offer the potential to utilize Li/Na-metal anode, thereby enhancing energy densities to possible maxima. ​Currently, we have solid ionic conductors that exhibit conductivities comparable to that of liquids. However, a significant challenge remained unsolved-the issue of Li/Na-dendrite growth and the concomitant cracking of solid-electrolyte (SE). This predicament is akin to a “chicken and egg” dilemma in the development of solid-state batteries.",
     keywords: ["Interface", "Degradation mechanism", "Electrochemical performance", "Solid-state batteries"],
+    image: "",
   },
   {
     title: "Cathode Chemistry and Exploring Next-Generation battery chemistries",
     summary: "In the quest to develop efficient battery technologies, cathode (positive electrode) forms the central component accounting for over 40% of the net cost. Hence, it is considered as the cornerstone in achieving high energy density batteries for sustainable society.",
     keywords: ["Keyword", "Keyword"],
+    image: "/research/R-NMF.png",
   },
   {
     title: "Anode-free Batteries",
     summary: "A short paragraph explaining this research direction: the problem, your approach, and why it matters.",
     keywords: ["Keyword", "Keyword", "Keyword"],
+    image: "",
+  },
+  {
+    title: "Anode-free Batteries",
+    summary: "A short paragraph explaining this research direction: the problem, your approach, and why it matters.",
+    keywords: ["Keyword", "Keyword", "Keyword"],
+    image: "",
   },
 ];
 
@@ -32,7 +41,9 @@ const projects = [
   <div class="areas">
     {areas.map((a) => (
       <article class="area">
-        <div class="placeholder-img">Figure or image</div>
+                {a.image
+          ? <img src={link(a.image)} alt={a.title} class="area-img" loading="lazy" />
+          : <div class="placeholder-img">Figure or image</div>}
         <div>
           <h2>{a.title}</h2>
           <p>{a.summary}</p>
@@ -55,8 +66,9 @@ const projects = [
 
 <style>
   .areas { display: flex; flex-direction: column; gap: 2.5rem; }
-  .area { display: grid; grid-template-columns: 320px 1fr; gap: 2rem; align-items: start; }
+  .area { display: grid; grid-template-columns: 9fr 11fr; gap: 2.5rem; align-items: center; }
   .area h2 { margin-top: 0; }
+  .area-img { width: 100%; height: auto;border-radius: var(--radius); border: 1px solid var(--line); solid var(--line); background: #fff; }
   .keywords { display: flex; gap: 0.4rem; flex-wrap: wrap; }
   @media (max-width: 760px) { .area { grid-template-columns: 1fr; gap: 1rem; } }
 </style>
