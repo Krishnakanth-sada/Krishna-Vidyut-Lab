@@ -14,14 +14,16 @@ import { site, link } from "../data/site.js";
       <p>{site.labName}<br />{site.department}<br />{site.address}</p>
     </div>
 
-    <div class="placeholder-img map">Map goes here (Google Maps embed)</div>
+    <div class="placeholder-img map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2377.6739993350648!2d87.3134553590686!3d22.32179722997038!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1d441a44c95391%3A0x1e1596ff0b79509d!2sMaterials%20Science%20Centre!5e0!3m2!1sen!2sin!4v1796723657475!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   </div>
 
   <section class="join">
     <h2>Join us</h2>
     <p>
-      We are always looking for motivated students and researchers. Write a few lines here
-      about current openings: PhD positions, project positions, internships and so on.
+     We are always looking for curious, self-driven students and researchers who enjoy questioning assumptions and exploring unconventional ideas. We value people who can think and work independently while thriving in a collaborative team. Before reaching out, please read about our current research and publications. When you contact us, tell us clearly why you want to join our group and what you hope to contribute.
+     <p>1. Which of our recent papers or projects interested you most, and why?</p>
+     <p>2. What problem in energy storage do you personally find most exciting or most unsolved?</p>
+     <p>3. Why this group, rather than another battery or electrochemistry lab?</p>
     </p>
     <ul>
       <li><strong>PhD:</strong> how to apply and what you look for.</li>
@@ -29,7 +31,7 @@ import { site, link } from "../data/site.js";
       <li><strong>Internships:</strong> details, or "no openings at the moment".</li>
     </ul>
     <p>
-      To apply, email your CV and a short note about your interests to
+      To apply, email your CV and a short note about your interests to_
       <a href={`mailto:${site.email}`}>{site.email}</a>.
     </p>
   </section>
