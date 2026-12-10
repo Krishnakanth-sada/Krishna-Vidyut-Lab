@@ -16,9 +16,9 @@ const secondsPerPhoto = 5; // how long each photo stays before changing
 
 // Three highlights shown on the home page (link to the Research page).
 const highlights = [
-  { title: "Research Area One", text: "One or two sentences about this research direction." },
-  { title: "Research Area Two", text: "One or two sentences about this research direction." },
-  { title: "Research Area Three", text: "One or two sentences about this research direction." },
+  { title: "Anode-Free Batteries", text: "Removing the conventional anode, while understanding and controlling how metal deposits and strips at the current collector." },
+  { title: "Solid-State Batteries", text: "Designing solid electrolytes with fast ion transport and stable interfaces, for safer cells without flammable liquids." },
+  { title: "Sustainable Electrosynthesis", text: "Using electrochemistry to make chemicals and materials with lower energy use and waste." },
 ];
 
 // Latest news shown on the home page. Keep the newest first.
@@ -79,13 +79,11 @@ const latestNews = [
 
       <h3>Our research</h3>
 
-      <ul>
-        <li><strong>Anode-free alkali metal batteries:</strong> removing the conventional anode altogether to maximise energy density, while understanding and controlling how metal deposits and strips at the current collector.</li>
-        <li><strong>Solid-state batteries:</strong> designing solid electrolytes with fast ion transport and stable interfaces, for safer cells without flammable liquids.</li>
-        <li><strong>Multivalent chemistries:</strong> harnessing ions such as magnesium, calcium and zinc, which carry more charge per ion and are built from abundant elements, and overcoming their slow movement through solids.</li>
-        <li><strong>Next-generation energy storage:</strong> exploring new materials and cell concepts beyond today's lithium-ion technology.</li>
-        <li><strong>Sustainable electrosynthesis:</strong> using electrochemistry to make chemicals and materials with lower energy use and waste.</li>
-      </ul>
+      <figure class="theme-figure">
+        <img src="/Krishna-Vidyut-Lab/images/lab-theme.svg"
+        alt="Ions moving through a layered crystal lattice, from darkness to light">
+         <figcaption><em>Ions travelling through a crystal lattice: the quiet chemistry at the heart of every battery.</em></figcaption>
+      </figure>
 
       <p>Our aim is energy storage that is affordable, safe and built from abundant elements: technology that can serve communities in India and across the world, not just those who can afford it.</p>
 
@@ -231,4 +229,17 @@ const latestNews = [
     .pi-photo { width: 120px; margin: 0 auto; }
   }
   @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+</style>
+
+<style is:global>
+  .theme-figure { margin: 2.5rem 0; }
+  .theme-figure img {
+    width: 100%; height: auto; display: block;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(20, 30, 55, 0.18);
+  }
+  .theme-figure figcaption {
+    text-align: center; color: #6b5a4a;
+    font-size: 0.95rem; margin-top: 0.8rem;
+  }
 </style>
