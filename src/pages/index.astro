@@ -66,8 +66,9 @@ const latestNews = [
   <section class="intro">
     <h2>Welcome</h2>
     <p>
-      A short paragraph introducing the lab: what questions you work on, why they matter,
-      and who you collaborate with. Replace this text with your own.
+      Founded in 2026 at IIT Kharagpur, India’s first IIT, our lab was built on a simple conviction: the clean-energy transition will only be as strong as the batteries that power it. Drawing on 10 years of research experience at Indian Institute of Science (IISc, Bengaluru), University of Oxford (UK), University of Texas at Austin (USA) and Xerion Advanced Battery Corporation (USA), we bring together materials chemistry, advanced characterisation and electrochemistry to understand how batteries work, and why they fail, right down to the atomic scale.
+      Today, our team works on sodium-ion, solid-state, zero-excess and multivalent battery chemistries, alongside sustainable electrosynthesis. Our goal is to create energy storage that is affordable, safe and built from abundant materials, so that it can serve communities in India and across the world.
+      We are just getting started. Over the coming years, we aim to grow into a hub where curious students, collaborators and industry partners turn fundamental discoveries into real technologies. If you share that ambition, we would love to hear from you.
     </p>
   </section>
 
@@ -94,7 +95,7 @@ const latestNews = [
     <div>
       <h3>{site.piName}</h3>
       <p class="muted">Principal Investigator</p>
-      <p>A two or three line introduction to the professor who leads the lab.</p>
+      <p>Dr. Krishnakanth Sada leads a group at IIT Kharagpur developing the next generation of batteries, from sodium-ion and solid-state to multivalent and zero-excess designs, along with sustainable electrosynthesis. Students who join the lab work hands-on from day one, turning fundamental electrochemistry into technologies that can power a cleaner future.</p>
       <a href={link("/team")}>Meet the team →</a>
     </div>
   </section>
@@ -183,7 +184,8 @@ const latestNews = [
   .dot.active { background: #fff; width: 26px; border-radius: 6px; }
 
   /* ===== Rest of the home page ===== */
-  .intro { max-width: 780px; }
+  .intro { max-width: none; }
+  .intro p { text-align: justify; }
   .intro h2 { margin-top: 0.5rem; }
   .card-link { text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s; }
   .card-link:hover { border-color: var(--primary); transform: translateY(-2px); color: inherit; }
