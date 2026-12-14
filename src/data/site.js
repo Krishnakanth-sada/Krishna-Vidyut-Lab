@@ -4,9 +4,9 @@
 // ============================================================
 
 export const site = {
-  labName: "Krishna Vidyut Laboratory", // full name of your lab
-  shortName: "KVL", // small badge shown next to the name in the header
-  tagline: "Tamaso mā jyotir gamaya-From Darkness to Light.",
+  labName: "Vidyut Electrochemistry Group", // full name of your lab
+  shortName: "VEG", // small badge shown next to the name in the header
+  tagline: "Turning tejas into vidyut: energy into electricity.",
   department: "Materials Science Centre",
   institute: "IIT Kharagpur",
   piName: "Dr. Krishnakanth Sada",
