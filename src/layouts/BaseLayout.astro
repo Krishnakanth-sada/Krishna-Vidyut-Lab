@@ -7,6 +7,11 @@ const home = link("/").replace(/\/$/, "");
 const current = Astro.url.pathname.replace(/\/$/, "");
 const pageTitle = title ? `${title} | ${site.labName}` : site.labName;
 const year = new Date().getFullYear();
+const bandColors = ["#A8DADC", "#B7E4C7", "#D9C8EC", "#F6C6C6", "#FFE1B3", "#BDE0FE", "#E6DCC8", "#CDEAC0"];
+const pageIndex = navLinks.findIndex((item) =>
+  item.href === "/" ? current === home : current.startsWith(link(item.href).replace(/\/$/, ""))
+);
+const band = bandColors[Math.max(0, pageIndex) % bandColors.length];
 ---
 
 <!doctype html>
@@ -24,7 +29,7 @@ const year = new Date().getFullYear();
     />
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header" style={`background: ${band}`}>
       <div class="container header-inner">
         <a href={link("/")} class="brand">
           <span class="brand-badge">{site.shortName}</span>
