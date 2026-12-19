@@ -67,7 +67,7 @@ const latestNews = [
     <h2>Welcome</h2>
     <p>
       <h2>Vidyut Electrochemistry Group</h2>
-      <p><em>Turning tejas into vidyut: energy into electricity.</em></p>
+      <p><em>From tejas to vidyut: storing energy, delivering electricity. </em></p>
 
       <p>Every clean-energy future rests on a quiet piece of chemistry: ions moving through a crystal and back again, thousands of times, without breaking down. Founded in 2026 at the Materials Science Centre, IIT Kharagpur, India's first IIT, our laboratory exists to understand that chemistry at its most fundamental level and to carry that understanding through to applied technology, because the energy transition will only be as strong as the batteries that power it.</p>
 
@@ -244,29 +244,3 @@ const latestNews = [
   }
 </style>
 
-<style is:global>
-  .cards .card {
-    border: none;
-    border-top: 4px solid var(--accent);
-    background: var(--tint);
-    border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(20, 30, 55, 0.08);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .cards .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(20, 30, 55, 0.14);
-  }
-  .cards .card h3 { color: var(--accent-dark); }
-  .cards .card p  { color: #4a4a4a; }
-
-  /* 1st card: deep blue (Anode-Free) */
-  .cards .card:nth-child(1) { --accent: #3b5b8c; --accent-dark: #22385c; --tint: #eef3fa; }
-  /* 2nd card: amber (Solid-State) */
-  .cards .card:nth-child(2) { --accent: #d08a3a; --accent-dark: #8a5418; --tint: #fdf4e8; }
-  /* 3rd card: teal-green (Electrosynthesis) */
-  .cards .card:nth-child(3) { --accent: #3f8a78; --accent-dark: #22584b; --tint: #edf7f4; }
-  /* 4th and 5th, if you add more cards later */
-  .cards .card:nth-child(4) { --accent: #b5654a; --accent-dark: #7a3a26; --tint: #fbefea; }
-  .cards .card:nth-child(5) { --accent: #6a5a9c; --accent-dark: #43386b; --tint: #f2f0f9; }
-</style>

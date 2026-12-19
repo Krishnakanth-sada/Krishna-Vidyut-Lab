@@ -6,7 +6,7 @@
 export const site = {
   labName: "Vidyut Electrochemistry Group", // full name of your lab
   shortName: "VEG", // small badge shown next to the name in the header
-  tagline: "Turning tejas into vidyut: energy into electricity.",
+  tagline: "From tejas to vidyut: storing energy, delivering electricity.",
   department: "Materials Science Centre",
   institute: "IIT Kharagpur",
   piName: "Dr. Krishnakanth Sada",
