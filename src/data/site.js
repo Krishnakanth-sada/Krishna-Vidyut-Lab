@@ -33,5 +33,6 @@ export const navLinks = [
   { label: "Teaching", href: "/teaching" },
   { label: "News", href: "/news" },
   { label: "Gallery", href: "/gallery" },
+  { label: "PI", href: "/pi" },
   { label: "Contact", href: "/contact" },
 ];

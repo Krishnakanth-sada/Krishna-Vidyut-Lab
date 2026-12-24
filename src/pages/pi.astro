@@ -1,0 +1,154 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { link } from "../data/site.js";
+
+// =====================================================================
+//  EDIT YOUR DETAILS BELOW. Keep the quote marks "" and the commas.
+// =====================================================================
+
+const pi = {
+  role: "Assistant Professor, Materials Science Centre, IIT Kharagpur",
+  email: "krish@matsc.iitkgp.ac.in",
+  RGATE: "https://www.researchgate.net/profile/Krishnakanth-Sada", // ResearchGate link ("" to hide)
+  orcid: "https://orcid.org/0000-0001-6119-6164", // ORCID link ("" to hide)
+  cv: "",                                 // e.g. "/files/cv.pdf" ("" to hide)
+};
+
+// ----- Three photo windows -----
+// Put photos in public/photos/ and write e.g. "/photos/kgp.jpg".
+// Leave photo: "" to show an empty frame.
+const photos = [
+  { photo: "", caption: "Caption for photo 1" },
+  { photo: "", caption: "Caption for photo 2" },
+  { photo: "", caption: "Caption for photo 3" },
+];
+
+// ----- Logos -----
+// Put every logo in public/logos/ and write e.g. logo: "/logos/iitkgp.png".
+// Until you add a logo, the circle shows the letters in short: "".
+// ---------------------------------------------------------------------
+
+const sections = [
+  {
+    heading: "Work experience",
+    items: [
+      { years: "2026 – present", title: "Assistant Professor", org: "Materials Science Centre, IIT Kharagpur, India", note: "", logo: "/PI/IITKGP.png", short: "IIT", url: "https://www.iitkgp.ac.in/" },
+      { years: "2025 – 2026",    title: "Senior Battery Materials Scientist", org: "Xerion Advanced Battery Corporation, USA", note: "With Prof. Name", logo: "/PI/Xerion.jpeg", short: "UNI", url: "https://www.xerionbattery.com/" },
+      { years: "2023 – 2025",    title: "Postdoctoral Fellow", org: "University of Texas at Austin, USA", note: "With Prof. Arumugam Manthiram", logo: "/PI/UT.png", short: "UNI", url: "https://sites.utexas.edu/manthiram/" },
+      { years: "2021 – 2023",    title: "Postdoctoral Research Associate", org: "University of Oxford, UK", note: "With Prof. Mauro Pasta", logo: "/PI/Ox.webp", short: "UNI", url: "https://www.pastagroup.org/" },
+    ],
+  },
+  {
+    heading: "Education",
+    items: [
+      { years: "2016 – 2021", title: "PhD in Materials Chemistry", org: "Indian Institute of Science, India", note: "Thesis: Investigation on AxMn3O7 Class of Layered Oxides as Versatile Battery Cathodes: Structure and Electrochemistry", logo: "/PI/IISC.jpg", short: "UNI", url: "https://www.iitkgp.ac.in/" },
+      { years: "2014 – 2016", title: "Integrated Master's in Chemistry", org: " Kakatitya University, India", note: "Thesis: Investigation of structure–electropolymerization relationship of pyrroles in the presence of N-α substitution", logo: "/PI/KU.png", short: "UNI", url: "https://www.iitkgp.ac.in/" },
+      { years: "2011 – 2014", title: "BSc in Chemistry", org: "College name, India", note: "", logo: "", short: "COL", url: "https://www.iitkgp.ac.in/" },
+    ],
+  },
+  {
+    heading: "Awards and fellowships",
+    items: [
+      { years: "2025", title: "Name of fellowship or award", org: "Awarding body", note: "", logo: "", short: "AB", url: "https://www.iitkgp.ac.in/" },
+      { years: "2022", title: "Name of fellowship or award", org: "Awarding body", note: "", logo: "", short: "AB", url: "https://www.iitkgp.ac.in/" },
+    ],
+  },
+  {
+    heading: "Invited talks",
+    items: [
+      { years: "2026", title: "Title of your talk", org: "Conference or institute name, City", note: "", logo: "", short: "CONF", url: "https://www.iitkgp.ac.in/" },
+      { years: "2025", title: "Title of your talk", org: "Conference or institute name, City", note: "", logo: "", short: "CONF", url: "https://www.iitkgp.ac.in/" },
+    ],
+  },
+  {
+    heading: "Scientific societies",
+    items: [
+      { years: "2024 – present", title: "Member", org: "Name of society", note: "", logo: "/PI/IITKGP.png", short: "SOC", url: "https://www.iitkgp.ac.in/" },
+      { years: "2020 – present", title: "Member", org: "Name of society", note: "", logo: "", short: "SOC", url: "https://www.iitkgp.ac.in/" },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Principal Investigator" intro={pi.role}>
+  <p class="pi-links">
+    <a class="button" href={`mailto:${pi.email}`}>Email</a>
+    {pi.scholar && <a class="button outline" href={pi.scholar} target="_blank" rel="noopener">Google Scholar</a>}
+    {pi.orcid && <a class="button outline" href={pi.orcid} target="_blank" rel="noopener">ORCID</a>}
+    {pi.cv && <a class="button outline" href={link(pi.cv)} target="_blank">Download CV</a>}
+  </p>
+
+  <div class="photo-row">
+    {photos.map((p) => (
+      <figure>
+        {p.photo
+          ? <img src={link(p.photo)} alt={p.caption} />
+          : <div class="placeholder-img">Photo</div>}
+        {p.caption && <figcaption>{p.caption}</figcaption>}
+      </figure>
+    ))}
+  </div>
+
+  {sections.map((s) => (
+    <section>
+      <h2>{s.heading}</h2>
+      <ul class="entries">
+        {s.items.map((it) => (
+          <li>
+            <a class="logo" href={it.url || undefined} target={it.url ? "_blank" : undefined} rel="noopener" title={it.org}>
+              {it.logo
+                ? <img src={link(it.logo)} alt={it.org} />
+                : <span class="initials">{it.short}</span>}
+            </a>
+            <div class="entry-text">
+              <span class="tag">{it.years}</span>
+              <h3>{it.title}</h3>
+              <p class="org">{it.org}</p>
+              {it.note && <p class="muted note">{it.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .pi-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2rem; }
+
+  /* Three photo windows */
+  .photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem; }
+  .photo-row figure { margin: 0; }
+  .photo-row img, .photo-row .placeholder-img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius);
+  }
+  .photo-row figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; text-align: center; }
+
+  /* Entries with a logo on every line */
+  .entries { list-style: none; padding: 0; margin: 0; }
+  .entries li {
+    display: flex; gap: 1.1rem; align-items: flex-start;
+    padding: 1rem 0; border-bottom: 1px solid var(--line);
+  }
+  .entries li:last-child { border-bottom: 0; }
+  .logo {
+    flex: 0 0 64px; width: 64px; height: 64px; border-radius: 50%;
+    background: #fff; border: 1px solid var(--line);
+    display: grid; place-items: center; overflow: hidden;
+  }
+  a.logo[href] { transition: transform 0.2s, box-shadow 0.2s; }
+  a.logo[href]:hover { transform: scale(1.08); box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .logo img { width: 100%; height: 100%; object-fit: contain; padding: 7px; }
+  .initials {
+    font-weight: 600; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--primary);
+  }
+  .entry-text h3 { margin: 0.25rem 0 0; }
+  .entry-text p { margin: 0; }
+  .org { color: var(--text); }
+  .note { font-size: 0.9rem; }
+
+  @media (max-width: 700px) {
+    .photo-row { grid-template-columns: 1fr; }
+    .logo { flex-basis: 52px; width: 52px; height: 52px; }
+  }
+</style>

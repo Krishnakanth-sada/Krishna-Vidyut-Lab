@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { link } from "../../data/site.js";
+
+// ===== Edit your details below =====
+const pi = {
+  name: "Dr. Your Name",
+  role: "Assistant Professor, Materials Science Centre, IIT Kharagpur",
+  photo: "", // e.g. "/images/pi.jpg" (put the photo in the public/images folder). Leave "" to show a placeholder.
+  email: "you@iitkgp.ac.in",
+  scholar: "https://scholar.google.com/",  // your Google Scholar link
+  orcid: "https://orcid.org/",            // your ORCID link
+  cv: "",                                  // e.g. "/files/cv.pdf" (in public/files). Leave "" to hide the button.
+};
+
+const bio = [
+  "Write two or three short paragraphs about yourself here: your research interests, what drew you to electrochemistry, and what your group works on.",
+  "Mention your PhD and postdoctoral work briefly, and the key questions you want to answer at IIT Kharagpur.",
+];
+
+// logo: put the logo image in public/logos/ and write its name here, e.g. "/logos/iitkgp.png".
+// Leave logo: "" to show a simple dot instead.
+const positions = [
+  { years: "2026 – present", title: "Assistant Professor", place: "Materials Science Centre, IIT Kharagpur, India", logo: "" },
+  { years: "2021 – 2026",    title: "Postdoctoral Researcher", place: "University name, Country", logo: "" },
+  { years: "2016 – 2021",    title: "PhD in Chemistry", place: "University name, Country", logo: "" },
+  { years: "2014 – 2016",    title: "MSc in Chemistry", place: "University name, India", logo: "" },
+];
+
+const expertise = [
+  "Battery cathode materials",
+  "Electrochemical characterisation",
+  "In situ / operando techniques",
+  "Solid-state chemistry",
+  "Crystal structure analysis",
+  "Electrodeposition",
+];
+
+// logo: the awarding body's logo in public/logos/, e.g. "/logos/dst.png". Leave "" for no logo.
+const awards = [
+  { year: "2025", text: "Name of fellowship or award", body: "Awarding body", logo: "" },
+  { year: "2022", text: "Name of fellowship or award", body: "Awarding body", logo: "" },
+];
+
+const publications = [
+  { authors: "Your Name, Co-author A, Co-author B", title: "Title of your key paper", journal: "Journal Name", year: "2025", link: "" },
+  { authors: "Your Name, Co-author C", title: "Title of another key paper", journal: "Journal Name", year: "2023", link: "" },
+];
+---
+
+<BaseLayout title="Principal Investigator" intro={pi.role}>
+  <section class="pi-top">
+    {pi.photo
+      ? <img class="pi-photo" src={link(pi.photo)} alt={pi.name} />
+      : <div class="pi-photo placeholder-img">Photo</div>}
+    <div>
+      <h2 class="pi-name">{pi.name}</h2>
+      {bio.map((p) => <p>{p}</p>)}
+      <p class="pi-links">
+        <a class="button" href={`mailto:${pi.email}`}>Email</a>
+        {pi.scholar && <a class="button outline" href={pi.scholar} target="_blank" rel="noopener">Google Scholar</a>}
+        {pi.orcid && <a class="button outline" href={pi.orcid} target="_blank" rel="noopener">ORCID</a>}
+        {pi.cv && <a class="button outline" href={link(pi.cv)} target="_blank">Download CV</a>}
+      </p>
+    </div>
+  </section>
+
+  <h2>Education and positions</h2>
+  <ul class="timeline">
+    {positions.map((p) => (
+      <li>
+        {p.logo
+          ? <img class="logo" src={link(p.logo)} alt="" />
+          : <span class="logo dot"></span>}
+        <div>
+          <span class="tag">{p.years}</span>
+          <h3>{p.title}</h3>
+          <p class="muted">{p.place}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Expertise</h2>
+  <div class="chips">{expertise.map((e) => <span class="tag">{e}</span>)}</div>
+
+  <h2>Awards and fellowships</h2>
+  <ul class="awards">
+    {awards.map((a) => (
+      <li>
+        {a.logo
+          ? <img class="logo" src={link(a.logo)} alt="" />
+          : <span class="logo empty"></span>}
+        <div>
+          <strong>{a.text}</strong>, {a.year}
+          <p class="muted">{a.body}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <h2>Selected publications</h2>
+  <ol class="pubs">
+    {publications.map((p) => (
+      <li>
+        {p.authors}. <strong>{p.title}</strong>. <em>{p.journal}</em>, {p.year}.
+        {p.link && <a href={p.link} target="_blank" rel="noopener"> Read</a>}
+      </li>
+    ))}
+  </ol>
+</BaseLayout>
+
+<style>
+  .pi-top { display: grid; grid-template-columns: 240px 1fr; gap: 2rem; align-items: start; }
+  .pi-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .pi-name { margin-top: 0; }
+  .pi-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+  /* Timeline with institute logos */
+  .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 27px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+  .timeline li { display: flex; gap: 1.1rem; align-items: flex-start; padding-bottom: 1.4rem; position: relative; }
+  .timeline h3 { margin: 0.2rem 0 0; }
+  .timeline p { margin: 0; }
+
+  /* Logo circle, used in timeline and awards */
+  .logo {
+    flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%;
+    background: #fff; border: 1px solid var(--line); object-fit: contain; padding: 6px;
+    position: relative; z-index: 1;
+  }
+  .logo.dot { flex-basis: 56px; border: 0; background: transparent; display: grid; place-items: center; }
+  .logo.dot::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); }
+  .logo.empty { flex-basis: 56px; border: 0; background: transparent; }
+
+  /* Awards with awarding-body logos */
+  .awards { list-style: none; padding: 0; margin: 0; }
+  .awards li { display: flex; gap: 1.1rem; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .awards li:last-child { border-bottom: 0; }
+  .awards p { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips .tag { margin: 0; font-size: 0.85rem; padding: 0.3rem 0.8rem; }
+  .plain { padding-left: 1.2rem; }
+  .plain li, .pubs li { margin-bottom: 0.6rem; }
+  @media (max-width: 700px) { .pi-top { grid-template-columns: 1fr; } .pi-photo { max-width: 220px; } }
+</style>
