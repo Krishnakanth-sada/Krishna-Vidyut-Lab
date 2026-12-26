@@ -32,7 +32,7 @@ const band = bandColors[Math.max(0, pageIndex) % bandColors.length];
     <header class="site-header" style={`background: ${band}`}>
       <div class="container header-inner">
         <a href={link("/")} class="brand">
-          <span class="brand-badge">{site.shortName}</span>
+          <span class="badge" style="background:none; border:none; box-shadow:none; width:auto; height:auto; padding:0;"><img src={link("/favicon.svg")} alt="Home" style="height:48px; width:auto; max-width:none; display:block;" /></span>
           <span class="brand-text">
             <span class="brand-name">{site.labName}</span>
             <span class="brand-sub">{site.institute}</span>
