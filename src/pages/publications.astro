@@ -144,7 +144,7 @@ const pageIntro = "Publications from our lab.";
 ---
 
 <BaseLayout title="Publications">
-  <section slot="banner" class="pub-hero">
+  <section slot="banner" class="pub-hero" style={`--banner: url("${link("/banners/publications.webp")}")`}>
     <div class="container pub-hero-inner">
       <div>
         <h1>Publications</h1>
@@ -216,10 +216,25 @@ const pageIntro = "Publications from our lab.";
 <style>
   /* This page shows its own title band (with the profile buttons), so the standard one is hidden here only */
   :global(.page-hero) { display: none; }
-  .pub-hero { background: var(--soft); border-bottom: 1px solid var(--line); padding: 2.5rem 0 2rem; }
-  .pub-hero-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
-  .pub-hero h1 { margin: 0 0 0.4rem; font-size: 2.2rem; }
-  .pub-hero p { margin: 0; color: var(--muted); }
+   .pub-hero {
+    min-height: 25vw; padding: 18.6vw 0 1vw;
+    background: #111 var(--banner) 0 -3.1vw / 100% auto no-repeat;
+  }
+  .pub-hero-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 2rem;
+    max-width: none; margin: 0; padding: 0 5.9vw;
+  }
+  .pub-hero h1 { color: #fff; margin: 0 0 0.2rem; font-size: clamp(1.3rem, 2.4vw, 2.8rem); line-height: 1.2; }
+  .pub-hero p { color: #f1e6d0; margin: 0; max-width: 40vw; font-size: clamp(0.85rem, 1.15vw, 1.3rem); line-height: 1.4; }
+  @media (max-width: 700px) {
+    .pub-hero {
+      min-height: 200px; padding: 70px 0 20px;
+      background: linear-gradient(90deg, #111d 25%, #1113 100%), #111 var(--banner) 82% center / cover no-repeat;
+    }
+    .pub-hero-inner { padding: 0 16px; }
+    .pub-hero h1 { font-size: 2rem; }
+    .pub-hero p { max-width: none; font-size: 1rem; }
+  }
 
   .profiles { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .profile {
